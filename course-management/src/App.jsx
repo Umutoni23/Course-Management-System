@@ -8,9 +8,10 @@ import CourseDetails from "./pages/CourseDetails";
 import DeleteCourse from "./pages/DeleteCourse";
 
 function ProtectedRoute({ children }) {
-  const token = localStorage.getItem("token");
+  const token =
+    localStorage.getItem("token") || localStorage.getItem("accessToken");
 
-  if (!token) {
+  if (!token || token === "undefined" || token === "null") {
     return <Navigate to="/" replace />;
   }
 

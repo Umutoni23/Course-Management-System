@@ -16,7 +16,19 @@ export default function Login() {
 
     try {
       const res = await API.post("/auth/login", { email, password });
-      localStorage.setItem("token", res.data.token);
+      const accessToken = res.data.accessToken || res.data.token;
+
+      if (!accessToken) {
+        throw new Error("No access token returned from login.");
+      }
+
+      localStorage.setItem("token", accessToken);
+      localStorage.setItem("accessToken", accessToken);
+
+      if (res.data.refreshToken) {
+        localStorage.setItem("refreshToken", res.data.refreshToken);
+      }
+
       navigate("/dashboard");
     } catch (loginError) {
       setError(
